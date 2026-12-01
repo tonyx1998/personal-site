@@ -420,3 +420,7 @@ Prepared on a local branch from master `7897e18`. The user shared an outside rev
 - Relationship labels: a new optional `resume.label` field prints in place of the category. ViralSignal reads "Co-owned startup (Reachspan)", which the user confirmed on December 1. Nothing on the résumé claims users, growth or revenue for its products. Amex Roofing reads "Client work for a roofing contractor". The categories, and the home page's "Client project" label, are unchanged.
 - Each project's stack is back on its own line under the relationship, year and link; the page has room without the summary.
 - The checks expect three section headings now (no SUMMARY), and the tests follow the new order and labels.
+
+## Résumé: no umbrella heading — December 1, later
+
+Prepared on a local branch from master `03c3aee`, from a second note by the same outside reviewer. The "Independent projects | 2024 - Present" line is gone: each entry's label already names the relationship ("Independent product", "Client work for a roofing contractor", "Co-owned startup (Reachspan)"). Project titles are now level-3 headings directly under EXPERIENCE, so the heading levels stay in order, and the checks and tests follow. Pending: a sharper first bullet for ViralSignal, once the user confirms which change and its facts.

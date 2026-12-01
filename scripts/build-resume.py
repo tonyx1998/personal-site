@@ -24,8 +24,7 @@ LETTER = (612, 792)
 # The work leads the page; the AI coding tools come last among the technical rows.
 AI_TOOLS = ("AI coding tools", "Claude Code, Codex, Cursor")
 SPOKEN_LANGUAGES = ("Spoken languages", "Mandarin and Cantonese (native), English")
-# One heading for all selected work: these are self-directed projects, not a job title.
-ROLE_HEADING = "Independent projects | 2024 - Present"
+# No umbrella heading over the work: each entry's label names its relationship.
 CONTACT_LINKS = (
     ("mailto:tonyx1998@gmail.com", "tonyx1998@gmail.com"),
     ("https://toyinyu.com", "toyinyu.com"),
@@ -167,22 +166,20 @@ def build_html(projects, profile: str = "default"):
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; font: 10.5pt/13.5pt 'Public Sans'; color: #0a0a0a;
         font-variant-ligatures: none; }}
-h1, h2, h3, h4, p, ul {{ margin: 0; }}
+h1, h2, h3, p, ul {{ margin: 0; }}
 h1 {{ font-size: 22pt; line-height: 26pt; font-weight: 700; margin-bottom: 3pt; }}
 p {{ margin-bottom: 2pt; }}
 .title {{ margin-bottom: 3pt; }}
 .contact, .meta {{ font-size: 9.5pt; line-height: 12pt; color: #525252; }}
 h2 {{ font-size: 11pt; line-height: 14pt; color: #1f4e6b; margin-top: 10pt;
       margin-bottom: 4pt; padding-bottom: 4pt; border-bottom: .4pt solid #d4d4d8; }}
-h3, h4 {{ font-size: 11pt; line-height: 14pt; font-weight: 700; }}
-h3 {{ margin-bottom: 9pt; }}
-h4 {{ margin-bottom: 2pt; }}
+h3 {{ font-size: 11pt; line-height: 14pt; font-weight: 700; margin-bottom: 2pt; }}
 .meta {{ margin-bottom: 3pt; }}
 a {{ color: #1f4e6b; text-decoration: underline; }}
 .project {{ margin-bottom: 9pt; break-inside: avoid; }}
 ul {{ padding-left: 12pt; list-style-type: "-  "; }}
 li {{ padding-left: 0; margin-bottom: 2pt; }}
-h2, h3, h4, .meta {{ break-after: avoid; }}
+h2, h3, .meta {{ break-after: avoid; }}
 </style></head><body>
 <h1>TO YIN YU&nbsp;</h1>
 <p class="title">{markup(PROFILES[profile]['title'])}</p>
@@ -193,10 +190,9 @@ h2, h3, h4, .meta {{ break-after: avoid; }}
     parts += ["<section><h2>TECHNICAL SKILLS</h2>"]
     for label, items in (*PROFILES[profile]["skills"], AI_TOOLS, SPOKEN_LANGUAGES):
         parts.append(f"<p><strong>{markup(label)}:</strong> {markup(items)}</p>")
-    parts += ["</section><section><h2>EXPERIENCE</h2>",
-              "<h3>" + markup(ROLE_HEADING).replace(" | ", " &nbsp;|&nbsp; ") + "</h3>"]
+    parts += ["</section><section><h2>EXPERIENCE</h2>"]
     for project in projects:
-        parts += [f'<div class="project"><h4>{markup(project["title"])}</h4>',
+        parts += [f'<div class="project"><h3>{markup(project["title"])}</h3>',
                   f'<p class="meta">{markup(project["label"])}'
                   + (f' &nbsp;|&nbsp; {markup(project["date"])}' if project["date"] else "")
                   + f' &nbsp;|&nbsp; {link(project["url"])}</p>',
@@ -306,8 +302,8 @@ def validate_structure(reader, project_count: int = 3):
     walk(tree["/K"])
     if len(referenced) != len(set(referenced)) or set(referenced) != content_ids:
         raise RuntimeError("Structure must cover all content exactly once")
-    if (tags["/H1"] != 1 or tags["/H2"] != 3 or tags["/H3"] != 1
-            or tags["/H4"] != project_count):
+    if (tags["/H1"] != 1 or tags["/H2"] != 3 or tags["/H3"] != project_count
+            or tags["/H4"] != 0):
         raise RuntimeError("Resume heading hierarchy is incomplete")
     if (tags["/L"] != project_count or tags["/LI"] != 2 * project_count
             or tags["/LBody"] != 2 * project_count):
@@ -345,7 +341,7 @@ def validate_pdf(path: Path, projects):
         if position == -1:
             raise RuntimeError(f"Missing or out-of-order resume text: {phrase}")
         cursor = position + len(phrase)
-    for phrase in ["(206) 712-5144", *ROLE_HEADING.split(" | ")] + [
+    for phrase in ["(206) 712-5144"] + [
         b for p in projects for b in p["bullets"]
     ]:
         if " ".join(phrase.split()) not in text:
@@ -362,9 +358,8 @@ def validate_pdf(path: Path, projects):
     if {url for url, _ in structure["tagged_links"]} != expected_links:
         raise RuntimeError("Tagged links must match the source destinations")
     expected_headings = [("/H1", "TO YIN YU"),
-                         ("/H2", "TECHNICAL SKILLS"), ("/H2", "EXPERIENCE"),
-                         ("/H3", ROLE_HEADING)]
-    expected_headings += [("/H4", p["title"]) for p in projects]
+                         ("/H2", "TECHNICAL SKILLS"), ("/H2", "EXPERIENCE")]
+    expected_headings += [("/H3", p["title"]) for p in projects]
     expected_headings += [("/H2", "EDUCATION")]
     if structure["headings"] != expected_headings:
         raise RuntimeError("Semantic headings do not match resume reading order")
