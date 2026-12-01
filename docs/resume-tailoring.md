@@ -1,7 +1,7 @@
 # Resume tailoring
 
-The public resume is a one-page full-stack application resume with ViralSignal (Reachspan product),
-SoloMock, Gasolytics, and Amex Roofing. The complete collection of `resume` records in
+The public resume is a one-page full-stack application resume with Gasolytics,
+Amex Roofing, SoloMock, and ViralSignal. The complete collection of `resume` records in
 `src/lib/projects.data.json` is the editable master. A project's homepage
 placement does not determine whether a resume profile selects it.
 
@@ -51,13 +51,13 @@ structure rather than demanding byte equality with the committed Mac build.
 
 ## Profiles
 
-| Profile    | Project order                              | Emphasis                                                       |
-| ---------- | ------------------------------------------ | -------------------------------------------------------------- |
-| `default`  | ViralSignal → SoloMock → Gasolytics → Amex | Full-stack product, realtime AI, data systems, client delivery |
-| `frontend` | Gasolytics → SoloMock → Amex               | Interactive UI and client-facing pages                         |
-| `product`  | Amex → Gasolytics → SoloMock               | Useful flows and product delivery                              |
-| `ai`       | SoloMock → ViralSignal → Gasolytics        | Realtime AI, AI-assisted product features, web engineering     |
-| `backend`  | all-in-one-URL → Amex → SoloMock           | Data services, auth, APIs, integrations                        |
+| Profile    | Project order                              | Emphasis                                                    |
+| ---------- | ------------------------------------------ | ----------------------------------------------------------- |
+| `default`  | Gasolytics → Amex → SoloMock → ViralSignal | Production ownership, client delivery, realtime AI, backend |
+| `frontend` | Gasolytics → SoloMock → Amex               | Interactive UI and client-facing pages                      |
+| `product`  | Amex → Gasolytics → SoloMock               | Useful flows and product delivery                           |
+| `ai`       | SoloMock → ViralSignal → Gasolytics        | Realtime AI, AI-assisted product features, web engineering  |
+| `backend`  | all-in-one-URL → Amex → SoloMock           | Data services, auth, APIs, integrations                     |
 
 The AI profile leads with SoloMock's OpenAI Realtime API work, followed by
 ViralSignal's AI-assisted relevance checks and drafting. It does not imply
@@ -75,6 +75,8 @@ Edit project facts only in `src/lib/projects.data.json`. Selected records use:
 - `resume.id`: a unique, stable selector such as `amex-roofing`; it does not change
   the project's public URL.
 - `resume.relationship`: `Client project`, `Independent product`, or `Reachspan product`.
+- `resume.label` (optional): what the PDF prints in place of the relationship
+  category, when the category alone would leave a reader guessing.
 - `resume.title`, `resume.date`, `resume.stack`, and exactly two `resume.bullets`.
   Existing HTML entities are accepted as text; formatting markup is not needed.
 - The parent project's `live` link, falling back to `github`. The displayed link
@@ -87,9 +89,11 @@ metadata; the explicit profile order controls the PDF. Hidden, missing, or
 incomplete selected records cause the build to fail.
 
 Keep the heading accurate. All selected work sits under "Independent projects",
-which describes self-directed work and is not a job title. The resume lists no role
-at Reachspan; it appears only as the relationship label on its product. Amex appears
-as a client project, and no paid contract or title at Amex is inferred. Keep existing
+which describes self-directed work and is not a job title. The resume lists no title
+at Reachspan. Its label says what the candidate confirmed on December 1, 2026:
+Reachspan was a startup the candidate co-owned. Claim no users, growth or revenue for
+its products. Amex Roofing's label reads "Client work for a roofing contractor"; no
+paid contract or title at Amex is inferred. Keep existing
 year dates until exact dates are supported.
 Do not add problem counts from a different SoloMock version, hard global cost-cap
 claims, Amex Solar/AI-chat claims, blanket Job Fit “stores nothing” language, or
@@ -99,10 +103,10 @@ unmeasured business results.
 
 The document uses one Letter page, a single reading column, 10.5 pt body text
 with 13.5 pt leading, and explicit separation between projects. Contact details
-are unchanged apart from "Open to relocation", which moved from the summary to
-the location line. Each project shows its relationship, year, link and stack on
-one line under the title. The default profile selects four projects and fills the
-page, so its summary takes two lines. If new content overflows, edit the copy or
+are unchanged apart from "Open to relocation", which sits on the location line.
+There is no summary: the work comes first. Each project shows its relationship
+label, year and link on one line and its stack on the next. The default profile
+selects four projects. If new content overflows, edit the copy or
 project selection before reducing the type size. The checks count the selected
 projects, so a profile can select three or four.
 
@@ -143,16 +147,19 @@ successful default render proves every variation. Use the existing website's
 
 ## ViralSignal master entry
 
-ViralSignal is a `resumeOnly` project record, not an employment entry or a new public portfolio route. The default full-stack preset selects it first, before SoloMock, Gasolytics and Amex Roofing. The AI preset selects it second, after SoloMock. The product preset retains Amex, Gasolytics and SoloMock. The record labels the relationship Reachspan product and is dated 2026. Its bullets describe the actual contribution: from September 2026, auditing and reworking an app that already existed, with AI coding agents like every project here. Do not describe the application as built from scratch, and do not call its credit system billing. The wording makes no claim about the landing-page design, users, or revenue.
+ViralSignal is a `resumeOnly` project record, not an employment entry or a new public portfolio route. The default full-stack preset selects it last, after Gasolytics, Amex Roofing and SoloMock. The AI preset selects it second, after SoloMock. The product preset retains Amex, Gasolytics and SoloMock. The record's category stays `Reachspan product`, its printed label is "Co-owned startup (Reachspan)", and it is dated 2026. Its bullets describe the actual contribution: from September 2026, auditing and reworking an app that already existed, with AI coding agents like every project here. Do not describe the application as built from scratch, and do not call its credit system billing. The wording makes no claim about the landing-page design, users, or revenue.
 
 ## AI assistance
 
-Every project on the resume is built AI-native, and the resume says so. The candidate's own description, given on December 1, 2026: AI agents write most of the code; the candidate can write simple code, plans each feature, and reviews, tests and fixes the code before deploying it and keeping it running. The wording follows from that:
+Every project on the resume is built with AI coding agents. The candidate's own description, given on December 1, 2026: AI agents write most of the code; the candidate can write simple code, plans each feature, and reviews, tests and fixes the code before deploying it and keeping it running.
 
-- Every title line says "(AI-native)". The default reads "Full-Stack Developer (AI-native)", the title the candidate chose.
-- The shared summary says the code is built with AI coding agents, names Claude Code and Codex, and names the candidate's part: planning, review, testing and fixes, in apps the candidate ships and maintains.
-- Every profile's skills begin with the same `AI coding tools` row (`AI_TOOLS` in the generator) and end with the shared `Spoken languages` row. Keep both when tailoring.
-- Bullets lead with what was built and what was checked, the way the candidate describes the work. The summary states the method once, so the bullets do not repeat it.
+Later on December 1, after an outside review said the AI framing came before the work, the candidate chose to let the work lead:
+
+- Title lines read "Full-Stack Developer | …" with no "AI-native" label, and there is no summary.
+- Every profile's skills end with the same `AI coding tools` row (`AI_TOOLS` in the generator), after the profile's own rows, then the shared `Spoken languages` row. Keep both when tailoring.
+- AI detail stays where it explains a feature: SoloMock's voice interviewer that hears the candidate and reads the code.
+- Bullets lead with what was built and what was checked, the way the candidate describes the work.
+- The site's About page states the method plainly, and the candidate's interview guide prepares the spoken answer to "how much did AI write?".
 
 Do not imply that the candidate hand-writes most of the code. Do not shrink the candidate's part to "directing" agents either: that wording, used from November 25 to December 1, read as "does not code" to fast resume screens.
 

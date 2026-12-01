@@ -6,6 +6,8 @@ import projectsData from "./projects.data.json" with { type: "json" };
 export type ResumeMeta = {
   id?: string;
   relationship?: string;
+  /** What the résumé prints for the relationship, when it needs more than the category. */
+  label?: string;
   order: number;
   bullets: string[];
   stack: string;

@@ -21,12 +21,7 @@ from weasyprint import HTML
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS_JSON = ROOT / "src" / "lib" / "projects.data.json"
 LETTER = (612, 792)
-SUMMARY = (
-    "Full-stack developer with a B.S. in Computer Science who ships and maintains "
-    "live web apps. Plans each feature, builds it with AI coding agents (Claude "
-    "Code, Codex), then reviews, tests and fixes the code."
-)
-# Every project on the resume is built AI-native, so every profile names the tools.
+# The work leads the page; the AI coding tools come last among the technical rows.
 AI_TOOLS = ("AI coding tools", "Claude Code, Codex, Cursor")
 SPOKEN_LANGUAGES = ("Spoken languages", "Mandarin and Cantonese (native), English")
 # One heading for all selected work: these are self-directed projects, not a job title.
@@ -42,8 +37,8 @@ CONTACT_LINKS = (
 # The complete set of resume records remains the editable master.
 PROFILES = {
     "default": {
-        "title": "Full-Stack Developer (AI-native) | TypeScript, React, Next.js, PostgreSQL",
-        "projects": ("viralsignal", "solomock", "gasolytics", "amex-roofing"),
+        "title": "Full-Stack Developer | TypeScript, React, Next.js, PostgreSQL",
+        "projects": ("gasolytics", "amex-roofing", "solomock", "viralsignal"),
         "skills": (
             ("Languages and frontend",
              "TypeScript, JavaScript, Python, SQL, React, Next.js, HTML/CSS, Tailwind CSS"),
@@ -53,7 +48,7 @@ PROFILES = {
         ),
     },
     "frontend": {
-        "title": "Full-Stack Developer (AI-native) | Frontend and Interactive UI",
+        "title": "Full-Stack Developer | Frontend and Interactive UI",
         "projects": ("gasolytics", "solomock", "amex-roofing"),
         "skills": (
             ("Languages", "TypeScript, JavaScript, HTML/CSS"),
@@ -62,7 +57,7 @@ PROFILES = {
         ),
     },
     "product": {
-        "title": "Full-Stack Developer (AI-native) | Product Engineering",
+        "title": "Full-Stack Developer | Product Engineering",
         "projects": ("amex-roofing", "gasolytics", "solomock"),
         "skills": (
             ("Languages", "TypeScript, JavaScript, HTML/CSS"),
@@ -72,7 +67,7 @@ PROFILES = {
         ),
     },
     "ai": {
-        "title": "Full-Stack Developer (AI-native) | AI and Realtime Web Apps",
+        "title": "Full-Stack Developer | AI and Realtime Web Apps",
         "projects": ("solomock", "viralsignal", "gasolytics"),
         "skills": (
             ("Languages", "TypeScript, JavaScript, SQL, HTML/CSS"),
@@ -82,7 +77,7 @@ PROFILES = {
         ),
     },
     "backend": {
-        "title": "Full-Stack Developer (AI-native) | Backend and Integrations",
+        "title": "Full-Stack Developer | Backend and Integrations",
         "projects": ("all-in-one-url", "amex-roofing", "solomock"),
         "skills": (
             ("Languages", "Python, TypeScript, JavaScript, SQL"),
@@ -147,6 +142,7 @@ def load_resume_projects(profile: str = "default", data_path: Path = PROJECTS_JS
             "id": identifier,
             "title": plain(resume.get("title") or project["title"]),
             "relationship": relationship,
+            "label": plain(resume.get("label") or relationship),
             "date": plain(date) if date else "",
             "stack": plain(resume["stack"]),
             "url": url,
@@ -194,18 +190,17 @@ h2, h3, h4, .meta {{ break-after: avoid; }}
 <p class="contact">(206) 712-5144 &nbsp;|&nbsp; """
              + " &nbsp;|&nbsp; ".join(link(url, label) for url, label in CONTACT_LINKS)
              + "</p>"]
-    parts += ["<section><h2>SUMMARY</h2>", f"<p>{markup(SUMMARY)}</p></section>",
-              "<section><h2>TECHNICAL SKILLS</h2>"]
-    for label, items in (AI_TOOLS, *PROFILES[profile]["skills"], SPOKEN_LANGUAGES):
+    parts += ["<section><h2>TECHNICAL SKILLS</h2>"]
+    for label, items in (*PROFILES[profile]["skills"], AI_TOOLS, SPOKEN_LANGUAGES):
         parts.append(f"<p><strong>{markup(label)}:</strong> {markup(items)}</p>")
     parts += ["</section><section><h2>EXPERIENCE</h2>",
               "<h3>" + markup(ROLE_HEADING).replace(" | ", " &nbsp;|&nbsp; ") + "</h3>"]
     for project in projects:
         parts += [f'<div class="project"><h4>{markup(project["title"])}</h4>',
-                  f'<p class="meta">{markup(project["relationship"])}'
+                  f'<p class="meta">{markup(project["label"])}'
                   + (f' &nbsp;|&nbsp; {markup(project["date"])}' if project["date"] else "")
-                  + f' &nbsp;|&nbsp; {link(project["url"])}'
-                  + f' &nbsp;|&nbsp; {markup(project["stack"])}</p><ul>']
+                  + f' &nbsp;|&nbsp; {link(project["url"])}</p>',
+                  f'<p class="meta">{markup(project["stack"])}</p><ul>']
         parts += [f"<li>{markup(bullet)}</li>" for bullet in project["bullets"]]
         parts.append("</ul></div>")
     parts += ["</section><section><h2>EDUCATION</h2>",
@@ -311,7 +306,7 @@ def validate_structure(reader, project_count: int = 3):
     walk(tree["/K"])
     if len(referenced) != len(set(referenced)) or set(referenced) != content_ids:
         raise RuntimeError("Structure must cover all content exactly once")
-    if (tags["/H1"] != 1 or tags["/H2"] != 4 or tags["/H3"] != 1
+    if (tags["/H1"] != 1 or tags["/H2"] != 3 or tags["/H3"] != 1
             or tags["/H4"] != project_count):
         raise RuntimeError("Resume heading hierarchy is incomplete")
     if (tags["/L"] != project_count or tags["/LI"] != 2 * project_count
@@ -341,7 +336,7 @@ def validate_pdf(path: Path, projects):
     if tuple(float(v) for v in page.mediabox[2:]) != LETTER:
         raise RuntimeError("Resume must use a US Letter page")
     text = " ".join(page.extract_text().split())
-    expected_order = ["TO YIN YU", "SUMMARY", "TECHNICAL SKILLS", "EXPERIENCE"]
+    expected_order = ["TO YIN YU", "TECHNICAL SKILLS", "EXPERIENCE"]
     expected_order += [p["title"] for p in projects]
     expected_order += ["EDUCATION", "University of Maryland, College Park", "December 2022"]
     cursor = 0
@@ -366,7 +361,7 @@ def validate_pdf(path: Path, projects):
     structure = validate_structure(reader, len(projects))
     if {url for url, _ in structure["tagged_links"]} != expected_links:
         raise RuntimeError("Tagged links must match the source destinations")
-    expected_headings = [("/H1", "TO YIN YU"), ("/H2", "SUMMARY"),
+    expected_headings = [("/H1", "TO YIN YU"),
                          ("/H2", "TECHNICAL SKILLS"), ("/H2", "EXPERIENCE"),
                          ("/H3", ROLE_HEADING)]
     expected_headings += [("/H4", p["title"]) for p in projects]

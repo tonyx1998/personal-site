@@ -42,18 +42,21 @@ def compact(text):
 
 
 class ResumeTests(unittest.TestCase):
-    def test_default_prioritizes_reachspan_product_without_employment_claim(self):
+    def test_default_leads_with_gasolytics_without_employment_claim(self):
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "resume.pdf"
             resume.main(str(destination))
             reader = PdfReader(destination)
             self.assertEqual(len(reader.pages), 1)
             text = reader.pages[0].extract_text()
-            names = ["ViralSignal", "SoloMock", "Gasolytics", "Amex Roofing"]
+            names = ["Gasolytics", "Amex Roofing", "SoloMock", "ViralSignal"]
             positions = [text.index(name) for name in names]
             self.assertEqual(positions, sorted(positions))
-            self.assertIn("Reachspan product", text)
-            self.assertIn("(AI-native)", text)
+            self.assertIn("Co-owned startup (Reachspan)", text)
+            self.assertIn("Client work for a roofing contractor", text)
+            self.assertNotIn("Reachspan product", text)
+            self.assertNotIn("AI-native", text)
+            self.assertNotIn("SUMMARY", text)
             self.assertNotIn("directing AI coding agents", text)
             self.assertNotIn("Reachspan Software Developer", text)
             self.assertNotIn("Independent Software Developer", text)
