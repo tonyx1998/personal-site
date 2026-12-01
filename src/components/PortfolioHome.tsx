@@ -46,10 +46,11 @@ export default function PortfolioHome() {
                   Web products built with AI coding tools.
                 </p>
                 <p>
-                  These are web products I build and operate by directing AI
-                  coding agents: full-stack apps, realtime voice tools, and
-                  booking systems for service businesses. I choose what to
-                  build, test the result, and keep the products online.
+                  These are web products I build with AI coding agents:
+                  full-stack apps, realtime voice tools, and booking systems for
+                  service businesses. The agents write most of the code. I plan
+                  the work, review and test it, fix what breaks, and keep the
+                  products online.
                 </p>
                 <div className={styles.availabilityLedger}>
                   <p>Seattle area · Open to relocation</p>
@@ -152,9 +153,10 @@ export default function PortfolioHome() {
                 2024.
               </p>
               <p>
-                I build them by directing AI coding agents. I choose what to
-                build, test the result, deploy it, and keep the products running
-                after launch.
+                I work as an AI-native full-stack developer. I plan each
+                feature, Claude Code and Codex write most of the code, and I
+                review it, test it, fix what breaks, deploy it, and keep the
+                products running after launch.
               </p>
               <p>
                 The case studies here explain how each product works and what

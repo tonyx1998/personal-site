@@ -22,13 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJECTS_JSON = ROOT / "src" / "lib" / "projects.data.json"
 LETTER = (612, 792)
 SUMMARY = (
-    "Builds and operates web products by directing AI coding agents: chooses "
-    "what to build, tests the result, deploys it and keeps it running. B.S. in "
-    "Computer Science, University of Maryland; based near Seattle and open to "
-    "relocation."
+    "AI-native full-stack developer with a B.S. in Computer Science. Plans each "
+    "feature, builds it with Claude Code and Codex, then reviews, tests and fixes "
+    "the code before deploying and maintaining it."
 )
-# Every project on the resume is AI-assisted, so every profile says how it was built.
-AI_TOOLS = ("AI coding tools", "Claude Code, Codex, Cursor")
+# Every project on the resume is built AI-native, so every profile names the tools.
+AI_TOOLS = ("AI development", "Claude Code (custom skills, plugins, MCP), Codex, Cursor")
 SPOKEN_LANGUAGES = ("Spoken languages", "Mandarin and Cantonese (native), English")
 # One heading for all selected work: these are self-directed projects, not a job title.
 ROLE_HEADING = "Independent projects | 2024 - Present"
@@ -43,17 +42,17 @@ CONTACT_LINKS = (
 # The complete set of resume records remains the editable master.
 PROFILES = {
     "default": {
-        "title": "AI-Assisted Web Development | Full-Stack Web Applications",
-        "projects": ("viralsignal", "amex-roofing", "gasolytics"),
+        "title": "Full-Stack Developer (AI-native) | TypeScript, React, Next.js, PostgreSQL",
+        "projects": ("viralsignal", "solomock", "gasolytics", "amex-roofing"),
         "skills": (
-            ("Languages", "TypeScript, JavaScript, Python, SQL"),
-            ("Frontend", "React, Next.js, HTML/CSS, Tailwind CSS"),
-            ("Backend and APIs", "PostgreSQL, REST APIs, OAuth"),
-            ("Tools", "Git, Vercel"),
+            ("Languages and frontend",
+             "TypeScript, JavaScript, Python, SQL, React, Next.js, HTML/CSS, Tailwind CSS"),
+            ("Backend and APIs", "Node.js, PostgreSQL, Redis, REST APIs, OAuth, WebRTC"),
+            ("Testing and tools", "Vitest, Playwright, Git, Vercel"),
         ),
     },
     "frontend": {
-        "title": "AI-Assisted Web Development | Frontend Applications",
+        "title": "Frontend Developer (AI-native) | React, Next.js, TypeScript",
         "projects": ("gasolytics", "solomock", "amex-roofing"),
         "skills": (
             ("Languages", "TypeScript, JavaScript, HTML/CSS"),
@@ -62,7 +61,7 @@ PROFILES = {
         ),
     },
     "product": {
-        "title": "AI-Assisted Web Development | Product Engineering",
+        "title": "Full-Stack Developer (AI-native) | Product Engineering",
         "projects": ("amex-roofing", "gasolytics", "solomock"),
         "skills": (
             ("Languages", "TypeScript, JavaScript, HTML/CSS"),
@@ -72,7 +71,7 @@ PROFILES = {
         ),
     },
     "ai": {
-        "title": "AI-Assisted Web Development | Realtime Web Applications",
+        "title": "Full-Stack Developer (AI-native) | AI and Realtime Web Apps",
         "projects": ("solomock", "gasolytics", "amex-roofing"),
         "skills": (
             ("Languages", "TypeScript, JavaScript, HTML/CSS"),
@@ -82,7 +81,7 @@ PROFILES = {
         ),
     },
     "backend": {
-        "title": "AI-Assisted Web Development | Backend and Integrations",
+        "title": "Full-Stack Developer (AI-native) | Backend and Integrations",
         "projects": ("all-in-one-url", "amex-roofing", "solomock"),
         "skills": (
             ("Languages", "Python, TypeScript, JavaScript, SQL"),
@@ -190,7 +189,7 @@ h2, h3, h4, .meta {{ break-after: avoid; }}
 </style></head><body>
 <h1>TO YIN YU</h1>
 <p class="title">{markup(PROFILES[profile]['title'])}</p>
-<p class="contact">Lynnwood, WA (Seattle area) &nbsp;|&nbsp; US citizen</p>
+<p class="contact">Lynnwood, WA (Seattle area) &nbsp;|&nbsp; Open to relocation &nbsp;|&nbsp; US citizen</p>
 <p class="contact">(206) 712-5144 &nbsp;|&nbsp; """
              + " &nbsp;|&nbsp; ".join(link(url, label) for url, label in CONTACT_LINKS)
              + "</p>"]
@@ -204,8 +203,8 @@ h2, h3, h4, .meta {{ break-after: avoid; }}
         parts += [f'<div class="project"><h4>{markup(project["title"])}</h4>',
                   f'<p class="meta">{markup(project["relationship"])}'
                   + (f' &nbsp;|&nbsp; {markup(project["date"])}' if project["date"] else "")
-                  + f' &nbsp;|&nbsp; {link(project["url"])}</p>',
-                  f'<p class="meta">{markup(project["stack"])}</p><ul>']
+                  + f' &nbsp;|&nbsp; {link(project["url"])}'
+                  + f' &nbsp;|&nbsp; {markup(project["stack"])}</p><ul>']
         parts += [f"<li>{markup(bullet)}</li>" for bullet in project["bullets"]]
         parts.append("</ul></div>")
     parts += ["</section><section><h2>EDUCATION</h2>",
@@ -215,7 +214,7 @@ h2, h3, h4, .meta {{ break-after: avoid; }}
     return "\n".join(parts)
 
 
-def validate_structure(reader):
+def validate_structure(reader, project_count: int = 3):
     """Check actual tagged content and annotation ownership, not just metadata.
 
     This intentionally targets our single-page text-only resume, not arbitrary
@@ -311,9 +310,11 @@ def validate_structure(reader):
     walk(tree["/K"])
     if len(referenced) != len(set(referenced)) or set(referenced) != content_ids:
         raise RuntimeError("Structure must cover all content exactly once")
-    if tags["/H1"] != 1 or tags["/H2"] != 4 or tags["/H3"] != 1 or tags["/H4"] != 3:
+    if (tags["/H1"] != 1 or tags["/H2"] != 4 or tags["/H3"] != 1
+            or tags["/H4"] != project_count):
         raise RuntimeError("Resume heading hierarchy is incomplete")
-    if tags["/L"] != 3 or tags["/LI"] != 6 or tags["/LBody"] != 6:
+    if (tags["/L"] != project_count or tags["/LI"] != 2 * project_count
+            or tags["/LBody"] != 2 * project_count):
         raise RuntimeError("Resume project bullets must be tagged lists")
     for ref in page["/Resources"]["/Font"].values():
         font = ref.get_object()
@@ -361,7 +362,7 @@ def validate_pdf(path: Path, projects):
     expected_links = {url for url, _ in CONTACT_LINKS} | {p["url"] for p in projects}
     if set(links) != expected_links:
         raise RuntimeError("Resume link targets do not match the selected source records")
-    structure = validate_structure(reader)
+    structure = validate_structure(reader, len(projects))
     if {url for url, _ in structure["tagged_links"]} != expected_links:
         raise RuntimeError("Tagged links must match the source destinations")
     expected_headings = [("/H1", "TO YIN YU"), ("/H2", "SUMMARY"),

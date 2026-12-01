@@ -6,7 +6,7 @@ export const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "To Yin Yu, web products built with AI coding tools",
+  alt: "To Yin Yu, AI-native full-stack developer",
 };
 
 export const formatDate = (iso: string) =>

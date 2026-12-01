@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "To Yin Yu, web products built with AI coding tools";
+export const alt = "To Yin Yu, AI-native full-stack developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,7 +56,7 @@ export default async function Image() {
             display: "flex",
           }}
         >
-          Web products built with AI coding tools
+          AI-native full-stack developer
         </div>
         <div
           style={{

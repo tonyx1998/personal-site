@@ -25,8 +25,8 @@
       "stack": "HTML, CSS, JavaScript, Vercel Serverless, Google Calendar API",
       "date": "2026",
       "bullets": [
-        "Delivered an English/Chinese website for a roofing contractor, with location pages and a mobile appointment-booking flow.",
-        "Integrated appointment booking with Google Calendar through Vercel serverless routes and made scheduling failures visible in the booking flow."
+        "Built and delivered a bilingual English/Chinese website for a Bay Area roofing contractor.",
+        "Connected inspection booking to Google Calendar through Vercel serverless routes, with server-side validation and a tested recovery path when a chosen time is taken."
       ],
       "id": "amex-roofing",
       "relationship": "Client project"
@@ -35,9 +35,9 @@
     "homepageSummary": "An English and Chinese website that turns a homeowner’s inspection request into a scheduling workflow for a Bay Area roofing contractor.",
     "contribution": "A bilingual interface and Calendar integration, with validation and visible recovery when a time is taken.",
     "caseStudy": {
-      "role": "Directed the build with AI coding agents",
+      "role": "Built it with AI coding agents; reviewed, tested and shipped it",
       "context": "Client project · English and Chinese · 2026",
-      "summary": "A bilingual website and inspection-request workflow for a Bay Area roofing contractor. I built it by directing AI coding agents.",
+      "summary": "A bilingual website and inspection-request workflow for a Bay Area roofing contractor. I built it with AI coding agents, then reviewed, tested and shipped it.",
       "takeaways": {
         "problem": "Homeowners need a clear next step: call the contractor or request an inspection.",
         "decision": "Share the English and Chinese booking workflow, and confirm the request without promising a completed appointment.",
@@ -124,8 +124,8 @@
       "stack": "Next.js, TypeScript, OpenAI Realtime API, WebRTC, Monaco",
       "date": "2025",
       "bullets": [
-        "Built a browser-based interview workspace combining live voice and a Monaco editor; streamed debounced code snapshots over WebRTC so the interviewer responds to speech and code.",
-        "Issued temporary session credentials and added rate limits, session-duration controls, and a manual workflow for extended access."
+        "Built an AI mock-interview app whose voice interviewer hears the candidate and reads their code: OpenAI Realtime API over WebRTC, with Monaco editor snapshots sent after a 2.5-second pause.",
+        "Kept the API key on the server with short-lived session tokens, approved-email access, Redis rate limits and session timers; tested cleanup after a mocked WebRTC connection failure."
       ],
       "id": "solomock",
       "relationship": "Independent product"
@@ -133,9 +133,9 @@
     "homepageSummary": "A voice interview workspace where the interviewer can follow both a candidate’s spoken reasoning and the code in their editor.",
     "contribution": "It connects WebRTC voice with debounced editor updates, and adds temporary credentials and explicit session cleanup.",
     "caseStudy": {
-      "role": "Directed the build with AI coding agents",
+      "role": "Built it with AI coding agents; reviewed, tested and shipped it",
       "context": "Independent product · Realtime voice and code · 2025–present",
-      "summary": "SoloMock uses Next.js, WebRTC and Monaco to put spoken reasoning and changing code in one interview context. I built it by directing AI coding agents. This case study explains snapshot delivery, temporary credentials, and cleanup after a failed connection.",
+      "summary": "SoloMock uses Next.js, WebRTC and Monaco to put spoken reasoning and changing code in one interview context. I built it with AI coding agents, then reviewed, tested and shipped it. This case study explains snapshot delivery, temporary credentials, and cleanup after a failed connection.",
       "takeaways": {
         "problem": "Interview practice needs the candidate’s spoken explanation and changing code in the same context.",
         "decision": "Send editor snapshots after a 2.5-second pause, skip unchanged code, and clean up session resources when an interview ends.",
@@ -227,8 +227,8 @@
       "stack": "Next.js, React, TypeScript, d3-geo, Vercel Blob",
       "date": "2026",
       "bullets": [
-        "Rendered an interactive U.S. gas-price map as server-generated SVG with d3-geo; added metro pins, zoom, pan, and state detail panels.",
-        "Added trip-cost and EV-versus-gas tools on AAA price snapshots; the site drew about 10,000 visitors a month in September and October 2026, mostly from search engines."
+        "Built a U.S. gas-price map and fuel-cost site with Next.js and Vercel Blob; it drew about 10,000 visitors a month in September and October 2026, mostly from search engines.",
+        "Rendered the map as server-side SVG with d3-geo, added trip-cost and EV-versus-gas calculators, and tested that missing data falls back to the last AAA snapshot marked stale."
       ],
       "id": "gasolytics",
       "relationship": "Independent product"
@@ -237,9 +237,9 @@
     "homepageSummary": "A U.S. fuel-price map and comparison toolkit that connects dated price snapshots to state details, trip estimates, and EV calculations.",
     "contribution": "Map geometry is projected on the server, and snapshot delivery, caching, and interactive comparisons are kept separate.",
     "caseStudy": {
-      "role": "Directed the build with AI coding agents",
+      "role": "Built it with AI coding agents; reviewed, tested and shipped it",
       "context": "Independent product · Maps and data delivery · 2026",
-      "summary": "Gasolytics uses Next.js and d3-geo to connect dated AAA snapshots to a U.S. gas-price map, state details, and trip estimates. I built it by directing AI coding agents. This case study separates map rendering, snapshot freshness, and unavailable-data behavior.",
+      "summary": "Gasolytics uses Next.js and d3-geo to connect dated AAA snapshots to a U.S. gas-price map, state details, and trip estimates. I built it with AI coding agents, then reviewed, tested and shipped it. This case study separates map rendering, snapshot freshness, and unavailable-data behavior.",
       "takeaways": {
         "problem": "Visitors need to move from a national price map to state details or a trip estimate.",
         "decision": "Project map geometry on the server and keep source data dates distinct from read times.",
@@ -307,7 +307,7 @@
       "verifiedOn": "2026-10-05",
       "verifiedRevision": "9786a435",
       "dateModified": "2026-10-06",
-      "introduction": "Gasolytics helps people compare U.S. fuel prices and explore trip and EV costs. I built it by directing AI coding agents. The interface depends on dated datasets: a page can load successfully while the information behind one of its sections is unavailable. An October release exposed that distinction. The recovery focused on two things: reusing the same published snapshot safely, and preventing a successful build from hiding reported data failures.",
+      "introduction": "Gasolytics helps people compare U.S. fuel prices and explore trip and EV costs. I built it with AI coding agents, then reviewed, tested and shipped it. The interface depends on dated datasets: a page can load successfully while the information behind one of its sections is unavailable. An October release exposed that distinction. The recovery focused on two things: reusing the same published snapshot safely, and preventing a successful build from hiding reported data failures.",
       "sections": [
         {
           "title": "The failure that a green build missed",
@@ -500,7 +500,7 @@
       "Built an HTML and Tailwind marketing page with responsive layouts and motion that respects reduced-motion preferences.",
       "Connected consultation availability and booking to Cal.com through Vercel serverless routes.",
       "Kept demonstration examples labeled as demos.",
-      "Also for Reachspan: since September 2026, directed AI coding agents to audit and rework ViralSignal, a Threads marketing app. The resume describes that work."
+      "Also for Reachspan: since September 2026, audited and reworked ViralSignal, a Threads marketing app, with AI coding agents. The resume describes that work."
     ],
     "tags": ["HTML", "Tailwind CSS", "Vercel Serverless", "Cal.com API"],
     "github": null,
@@ -787,8 +787,8 @@
       "date": "2026",
       "stack": "TypeScript, React, Next.js, PostgreSQL, OAuth",
       "bullets": [
-        "Since September 2026, directed AI coding agents to audit and rework an existing Threads marketing app with search, AI-assisted relevance assessment, reply and post drafting, and saved drafts.",
-        "The work covered OAuth account linking, PostgreSQL row-level security, and idempotent credit grants, with automated tests for sign-in, credits, and failure recovery."
+        "Since September 2026, audited and reworked an existing Threads marketing app: search, AI-assisted relevance checks, reply and post drafting, and saved drafts.",
+        "Hardened accounts and credits with OAuth account linking, PostgreSQL row-level security and idempotent credit grants; added automated tests for sign-in, credits and failure recovery."
       ]
     }
   }
