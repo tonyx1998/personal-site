@@ -26,7 +26,7 @@
       "date": "2026",
       "bullets": [
         "Built and delivered a bilingual English/Chinese website for a Bay Area roofing contractor.",
-        "Connected inspection booking to Google Calendar through Vercel serverless routes, with server-side validation and a tested recovery path when a chosen time is taken."
+        "Connected inspection requests to Google Calendar through Vercel serverless routes, with server-side validation and a tested recovery path when a chosen time is taken."
       ],
       "id": "amex-roofing",
       "relationship": "Client project"
@@ -125,7 +125,7 @@
       "date": "2025",
       "bullets": [
         "Built an AI mock-interview app whose voice interviewer hears the candidate and reads their code: OpenAI Realtime API over WebRTC, with Monaco editor snapshots sent after a 2.5-second pause.",
-        "Kept the API key on the server with short-lived session tokens, approved-email access, Redis rate limits and session timers; tested cleanup after a mocked WebRTC connection failure."
+        "Kept the API key server-side with short-lived session tokens; added approved-email access, Redis rate limits and session timers; tested cleanup after a mocked WebRTC connection failure."
       ],
       "id": "solomock",
       "relationship": "Independent product"
@@ -228,7 +228,7 @@
       "date": "2026",
       "bullets": [
         "Built a U.S. gas-price map and fuel-cost site with Next.js and Vercel Blob; it drew about 10,000 visitors a month in September and October 2026, mostly from search engines.",
-        "Rendered the map as server-side SVG with d3-geo, added trip-cost and EV-versus-gas calculators, and tested that missing data falls back to the last AAA snapshot marked stale."
+        "Rendered the map as server-side SVG with d3-geo, added trip-cost and EV-versus-gas calculators, and tested that a failed data read falls back to the last good snapshot, marked stale."
       ],
       "id": "gasolytics",
       "relationship": "Independent product"
@@ -788,7 +788,7 @@
       "stack": "TypeScript, React, Next.js, PostgreSQL, OAuth",
       "bullets": [
         "Since September 2026, audited and reworked an existing Threads marketing app: search, AI-assisted relevance checks, reply and post drafting, and saved drafts.",
-        "Hardened accounts and credits with OAuth account linking, PostgreSQL row-level security and idempotent credit grants; added automated tests for sign-in, credits and failure recovery."
+        "Hardened accounts and credits with OAuth account linking, PostgreSQL row-level security and idempotent credit grants, with automated tests for sign-in, credits and failure recovery."
       ]
     }
   }
