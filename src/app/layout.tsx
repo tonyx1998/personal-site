@@ -24,17 +24,19 @@ const publicSans = Public_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "To Yin Yu · Web products built with AI coding tools",
+    default: "To Yin Yu · AI-native full-stack developer",
     template: "%s · To Yin Yu",
   },
   description:
-    "To Yin Yu builds and operates web products by directing AI coding agents. Selected work in client booking, realtime voice, and data tools, with case studies.",
+    "To Yin Yu, an AI-native full-stack developer near Seattle, builds web products with AI coding agents, then tests, ships and runs them. Case studies and resume.",
   applicationName: "To Yin Yu",
   keywords: [
     "To Yin Yu",
     "Seattle",
-    "Web products",
+    "Full-stack developer",
+    "AI-native developer",
     "AI coding agents",
+    "Claude Code",
     "Next.js",
     "TypeScript",
     "OpenAI Realtime API",
@@ -48,17 +50,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "To Yin Yu · Web products built with AI coding tools",
+    title: "To Yin Yu · AI-native full-stack developer",
     description:
-      "Web products built and operated by directing AI coding agents. Explore selected work, case studies, and a one-page resume.",
+      "Web products built with AI coding agents, then reviewed, tested, shipped and run. Explore selected work, case studies, and a one-page resume.",
     siteName: "To Yin Yu",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "To Yin Yu · Web products built with AI coding tools",
+    title: "To Yin Yu · AI-native full-stack developer",
     description:
-      "Web products built and operated by directing AI coding agents. Explore selected work, case studies, and a one-page resume.",
+      "Web products built with AI coding agents, then reviewed, tested, shipped and run. Explore selected work, case studies, and a one-page resume.",
   },
   robots: {
     index: true,

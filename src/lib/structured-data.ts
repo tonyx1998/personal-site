@@ -11,8 +11,9 @@ export const personJsonLd = {
   name: "To Yin Yu",
   alternateName: "tonyx1998",
   url: SITE_URL,
+  jobTitle: "Full-stack developer (AI-native)",
   description:
-    "Builds and operates web products near Seattle by directing AI coding agents.",
+    "AI-native full-stack developer near Seattle. Builds web products with AI coding agents, then reviews, tests, ships and runs them.",
   homeLocation: {
     "@type": "Place",
     address: {
@@ -41,7 +42,7 @@ export const websiteJsonLd = {
   url: SITE_URL,
   name: "To Yin Yu",
   description:
-    "Portfolio of To Yin Yu near Seattle. Web products built by directing AI coding agents, and client work.",
+    "Portfolio of To Yin Yu, an AI-native full-stack developer near Seattle: web products built with AI coding agents, and client work.",
   inLanguage: "en",
   author: { "@id": PERSON_ID },
   publisher: { "@id": PERSON_ID },
@@ -54,7 +55,7 @@ export const projectsCollectionJsonLd = {
   url: `${SITE_URL}/projects`,
   name: "Projects · To Yin Yu",
   description:
-    "Projects by To Yin Yu: full-stack apps, voice tools, data tools, and client work, built by directing AI coding agents.",
+    "Projects by To Yin Yu: full-stack apps, voice tools, data tools, and client work, built with AI coding agents.",
   isPartOf: { "@id": WEBSITE_ID },
   about: { "@id": PERSON_ID },
   mainEntity: {

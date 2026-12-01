@@ -198,9 +198,11 @@ export default function Exhibition({ projects }: { projects: Project[] }) {
         <h1 ref={heading}>To Yin Yu</h1>
         <HeroInk heading={heading} />
         <p>
-          <span className={styles.roleIntro}>Web products.</span>I build and
-          operate them
-          <br className={styles.desktopBreak} /> by directing AI coding agents.
+          <span className={styles.roleIntro}>
+            AI-native full-stack developer.
+          </span>
+          I build web products with AI coding agents,
+          <br className={styles.desktopBreak} /> then test, ship and run them.
         </p>
       </div>
       <div id="main-content" className={styles.gallery} tabIndex={-1}>

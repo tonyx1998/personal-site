@@ -49,11 +49,12 @@ class ResumeTests(unittest.TestCase):
             reader = PdfReader(destination)
             self.assertEqual(len(reader.pages), 1)
             text = reader.pages[0].extract_text()
-            names = ["ViralSignal", "Amex Roofing", "Gasolytics"]
+            names = ["ViralSignal", "SoloMock", "Gasolytics", "Amex Roofing"]
             positions = [text.index(name) for name in names]
             self.assertEqual(positions, sorted(positions))
             self.assertIn("Reachspan product", text)
-            self.assertNotIn("SoloMock", text)
+            self.assertIn("(AI-native)", text)
+            self.assertNotIn("directing AI coding agents", text)
             self.assertNotIn("Reachspan Software Developer", text)
             self.assertNotIn("Independent Software Developer", text)
             self.assertNotIn("Co-founder", text)
@@ -74,9 +75,10 @@ class ResumeTests(unittest.TestCase):
                 with self.subTest(profile=profile):
                     destination = Path(directory) / f"{profile}.pdf"
                     checks = resume.main(str(destination), profile)
+                    links = len(resume.CONTACT_LINKS) + len(resume.PROFILES[profile]["projects"])
                     self.assertEqual(checks["pages"], 1)
-                    self.assertEqual(checks["links"], 7)
-                    self.assertEqual(len(checks["tagged_links"]), 7)
+                    self.assertEqual(checks["links"], links)
+                    self.assertEqual(len(checks["tagged_links"]), links)
                     self.assertGreater(checks["marked_content"], 40)
                     body = BodyText()
                     body.feed(resume.build_html(resume.load_resume_projects(profile), profile))
