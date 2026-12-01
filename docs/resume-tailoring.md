@@ -150,7 +150,7 @@ ViralSignal is a `resumeOnly` project record, not an employment entry or a new p
 Every project on the resume is built AI-native, and the resume says so. The candidate's own description, given on December 1, 2026: AI agents write most of the code; the candidate can write simple code, plans each feature, and reviews, tests and fixes the code before deploying it and keeping it running. The wording follows from that:
 
 - Every title line says "(AI-native)". The default reads "Full-Stack Developer (AI-native)", the title the candidate chose.
-- The shared summary names Claude Code and Codex and the candidate's part: planning, review, testing, fixes, deployment and maintenance.
+- The shared summary says the code is built with AI coding agents, names Claude Code and Codex, and names the candidate's part: planning, review, testing and fixes, in apps the candidate ships and maintains.
 - Every profile's skills begin with the same `AI coding tools` row (`AI_TOOLS` in the generator) and end with the shared `Spoken languages` row. Keep both when tailoring.
 - Bullets lead with what was built and what was checked, the way the candidate describes the work. The summary states the method once, so the bullets do not repeat it.
 

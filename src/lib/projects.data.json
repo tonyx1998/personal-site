@@ -25,7 +25,7 @@
       "stack": "HTML, CSS, JavaScript, Vercel Serverless, Google Calendar API",
       "date": "2026",
       "bullets": [
-        "Built and delivered a bilingual English/Chinese website for a Bay Area roofing contractor.",
+        "Delivered a bilingual English/Chinese site; build scripts generate both languages from shared content.",
         "Connected inspection requests to Google Calendar through Vercel serverless routes, with server-side validation and a tested recovery path when a chosen time is taken."
       ],
       "id": "amex-roofing",
@@ -110,7 +110,9 @@
       "OpenAI Realtime API",
       "WebRTC",
       "Monaco",
-      "Tailwind CSS"
+      "Tailwind CSS",
+      "Vitest",
+      "Playwright"
     ],
     "github": null,
     "live": "https://solomock.com",
@@ -122,10 +124,10 @@
       "order": 2,
       "title": "SoloMock - Realtime Voice Interview Workspace",
       "stack": "Next.js, TypeScript, OpenAI Realtime API, WebRTC, Monaco",
-      "date": "2025",
+      "date": "2025 - Present",
       "bullets": [
         "Built an AI mock-interview app whose voice interviewer hears the candidate and reads their code: OpenAI Realtime API over WebRTC, with Monaco editor snapshots sent after a 2.5-second pause.",
-        "Kept the API key server-side with short-lived session tokens; added approved-email access, Redis rate limits and session timers; tested cleanup after a mocked WebRTC connection failure."
+        "Kept the API key and interviewer briefs (solutions, hint ladders, edge cases) on the server; issued temporary session tokens, added Redis rate limits, and tested cleanup after a mocked WebRTC failure."
       ],
       "id": "solomock",
       "relationship": "Independent product"
@@ -227,8 +229,8 @@
       "stack": "Next.js, React, TypeScript, d3-geo, Vercel Blob",
       "date": "2026",
       "bullets": [
-        "Built a U.S. gas-price map and fuel-cost site with Next.js and Vercel Blob; it drew about 10,000 visitors a month in September and October 2026, mostly from search engines.",
-        "Rendered the map as server-side SVG with d3-geo, added trip-cost and EV-versus-gas calculators, and tested that a failed data read falls back to the last good snapshot, marked stale."
+        "Built a U.S. gas-price map (server-side SVG via d3-geo) with trip-cost and EV-versus-gas calculators; it drew about 10,000 visitors a month in September and October 2026, mostly from search engines.",
+        "Rolled back a release whose build hid 95 failed Blob reads behind fallbacks, then added a build gate that fails on any reported Blob read failure; verified it by replaying all 95."
       ],
       "id": "gasolytics",
       "relationship": "Independent product"

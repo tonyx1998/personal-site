@@ -22,12 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJECTS_JSON = ROOT / "src" / "lib" / "projects.data.json"
 LETTER = (612, 792)
 SUMMARY = (
-    "AI-native full-stack developer with a B.S. in Computer Science. Plans each "
-    "feature, builds it with AI coding agents (Claude Code, Codex), then reviews, "
-    "tests and fixes the code before deploying and maintaining it."
+    "Full-stack developer with a B.S. in Computer Science who ships and maintains "
+    "live web apps. Plans each feature, builds it with AI coding agents (Claude "
+    "Code, Codex), then reviews, tests and fixes the code."
 )
 # Every project on the resume is built AI-native, so every profile names the tools.
-AI_TOOLS = ("AI coding tools", "Claude Code (custom skills, plugins), Codex, Cursor")
+AI_TOOLS = ("AI coding tools", "Claude Code, Codex, Cursor")
 SPOKEN_LANGUAGES = ("Spoken languages", "Mandarin and Cantonese (native), English")
 # One heading for all selected work: these are self-directed projects, not a job title.
 ROLE_HEADING = "Independent projects | 2024 - Present"
@@ -47,7 +47,8 @@ PROFILES = {
         "skills": (
             ("Languages and frontend",
              "TypeScript, JavaScript, Python, SQL, React, Next.js, HTML/CSS, Tailwind CSS"),
-            ("Backend and APIs", "Node.js, PostgreSQL, Redis, REST APIs, OAuth, WebRTC"),
+            ("Backend and APIs",
+             "Node.js, PostgreSQL, Redis, REST APIs, OAuth, WebRTC, OpenAI Realtime API"),
             ("Testing and tools", "Vitest, Playwright, Git, Vercel"),
         ),
     },
