@@ -23,11 +23,11 @@ PROJECTS_JSON = ROOT / "src" / "lib" / "projects.data.json"
 LETTER = (612, 792)
 SUMMARY = (
     "AI-native full-stack developer with a B.S. in Computer Science. Plans each "
-    "feature, builds it with Claude Code and Codex, then reviews, tests and fixes "
-    "the code before deploying and maintaining it."
+    "feature, builds it with AI coding agents (Claude Code, Codex), then reviews, "
+    "tests and fixes the code before deploying and maintaining it."
 )
 # Every project on the resume is built AI-native, so every profile names the tools.
-AI_TOOLS = ("AI development", "Claude Code (custom skills, plugins, MCP), Codex, Cursor")
+AI_TOOLS = ("AI coding tools", "Claude Code (custom skills, plugins), Codex, Cursor")
 SPOKEN_LANGUAGES = ("Spoken languages", "Mandarin and Cantonese (native), English")
 # One heading for all selected work: these are self-directed projects, not a job title.
 ROLE_HEADING = "Independent projects | 2024 - Present"
@@ -52,7 +52,7 @@ PROFILES = {
         ),
     },
     "frontend": {
-        "title": "Frontend Developer (AI-native) | React, Next.js, TypeScript",
+        "title": "Full-Stack Developer (AI-native) | Frontend and Interactive UI",
         "projects": ("gasolytics", "solomock", "amex-roofing"),
         "skills": (
             ("Languages", "TypeScript, JavaScript, HTML/CSS"),
@@ -72,12 +72,12 @@ PROFILES = {
     },
     "ai": {
         "title": "Full-Stack Developer (AI-native) | AI and Realtime Web Apps",
-        "projects": ("solomock", "gasolytics", "amex-roofing"),
+        "projects": ("solomock", "viralsignal", "gasolytics"),
         "skills": (
-            ("Languages", "TypeScript, JavaScript, HTML/CSS"),
+            ("Languages", "TypeScript, JavaScript, SQL, HTML/CSS"),
             ("Realtime", "OpenAI Realtime API, WebRTC, Monaco"),
             ("Frontend", "React, Next.js, Tailwind CSS"),
-            ("Tools and APIs", "Git, Vercel, Vercel Serverless, Google Calendar API"),
+            ("Backend and tools", "PostgreSQL, OAuth, Git, Vercel"),
         ),
     },
     "backend": {
@@ -187,7 +187,7 @@ ul {{ padding-left: 12pt; list-style-type: "-  "; }}
 li {{ padding-left: 0; margin-bottom: 2pt; }}
 h2, h3, h4, .meta {{ break-after: avoid; }}
 </style></head><body>
-<h1>TO YIN YU</h1>
+<h1>TO YIN YU&nbsp;</h1>
 <p class="title">{markup(PROFILES[profile]['title'])}</p>
 <p class="contact">Lynnwood, WA (Seattle area) &nbsp;|&nbsp; Open to relocation &nbsp;|&nbsp; US citizen</p>
 <p class="contact">(206) 712-5144 &nbsp;|&nbsp; """

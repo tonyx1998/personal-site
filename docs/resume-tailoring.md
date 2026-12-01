@@ -56,10 +56,11 @@ structure rather than demanding byte equality with the committed Mac build.
 | `default`  | ViralSignal → SoloMock → Gasolytics → Amex | Full-stack product, realtime AI, data systems, client delivery |
 | `frontend` | Gasolytics → SoloMock → Amex               | Interactive UI and client-facing pages                         |
 | `product`  | Amex → Gasolytics → SoloMock               | Useful flows and product delivery                              |
-| `ai`       | SoloMock → Gasolytics → Amex               | Realtime AI interaction plus web engineering                   |
+| `ai`       | SoloMock → ViralSignal → Gasolytics        | Realtime AI, AI-assisted product features, web engineering     |
 | `backend`  | all-in-one-URL → Amex → SoloMock           | Data services, auth, APIs, integrations                        |
 
-The AI profile leads with SoloMock's OpenAI Realtime API work. It does not imply
+The AI profile leads with SoloMock's OpenAI Realtime API work, followed by
+ViralSignal's AI-assisted relevance checks and drafting. It does not imply
 that every selected project uses AI, claim Claude API experience, or describe
 Amex's disputed AI chat feature. Job Fit stays outside these presets until its
 current runtime and precise document-privacy wording are reconciled. Role
@@ -142,7 +143,7 @@ successful default render proves every variation. Use the existing website's
 
 ## ViralSignal master entry
 
-ViralSignal is a `resumeOnly` project record, not an employment entry or a new public portfolio route. The default full-stack preset selects it before Amex Roofing and Gasolytics. The product preset retains Amex, Gasolytics and SoloMock. The record labels the relationship Reachspan product and is dated 2026. Its bullets describe the actual contribution: from September 2026, auditing and reworking an app that already existed, with AI coding agents like every project here. Do not describe the application as built from scratch, and do not call its credit system billing. The wording makes no claim about the landing-page design, users, or revenue.
+ViralSignal is a `resumeOnly` project record, not an employment entry or a new public portfolio route. The default full-stack preset selects it first, before SoloMock, Gasolytics and Amex Roofing. The AI preset selects it second, after SoloMock. The product preset retains Amex, Gasolytics and SoloMock. The record labels the relationship Reachspan product and is dated 2026. Its bullets describe the actual contribution: from September 2026, auditing and reworking an app that already existed, with AI coding agents like every project here. Do not describe the application as built from scratch, and do not call its credit system billing. The wording makes no claim about the landing-page design, users, or revenue.
 
 ## AI assistance
 
@@ -150,7 +151,7 @@ Every project on the resume is built AI-native, and the resume says so. The cand
 
 - Every title line says "(AI-native)". The default reads "Full-Stack Developer (AI-native)", the title the candidate chose.
 - The shared summary names Claude Code and Codex and the candidate's part: planning, review, testing, fixes, deployment and maintenance.
-- Every profile's skills begin with the same `AI development` row (`AI_TOOLS` in the generator) and end with the shared `Spoken languages` row. Keep both when tailoring.
+- Every profile's skills begin with the same `AI coding tools` row (`AI_TOOLS` in the generator) and end with the shared `Spoken languages` row. Keep both when tailoring.
 - Bullets lead with what was built and what was checked, the way the candidate describes the work. The summary states the method once, so the bullets do not repeat it.
 
 Do not imply that the candidate hand-writes most of the code. Do not shrink the candidate's part to "directing" agents either: that wording, used from November 25 to December 1, read as "does not code" to fast resume screens.
