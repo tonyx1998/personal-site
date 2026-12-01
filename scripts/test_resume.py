@@ -61,7 +61,7 @@ class ResumeTests(unittest.TestCase):
             self.assertNotIn("Reachspan Software Developer", text)
             self.assertNotIn("Independent Software Developer", text)
             self.assertNotIn("Co-founder", text)
-            self.assertIn("Independent projects", text)
+            self.assertNotIn("Independent projects", text)
             self.assertNotIn("How's My Job Fit?", text)
             self.assertNotIn("Throughline", text)
             self.assertNotIn("AI Booking Agent", text)

@@ -83,13 +83,15 @@ Edit project facts only in `src/lib/projects.data.json`. Selected records use:
   and PDF annotation derive from that URL, not a separate HTML override.
 
 The generator's `PROFILES` contains presentation choices: project IDs in order,
-role headings, and skills emphasis. It does not duplicate project bullets.
+title lines, and skills emphasis. It does not duplicate project bullets.
 Existing master entries can remain unselected. `resume.order` is legacy master
 metadata; the explicit profile order controls the PDF. Hidden, missing, or
 incomplete selected records cause the build to fail.
 
-Keep the heading accurate. All selected work sits under "Independent projects",
-which describes self-directed work and is not a job title. The resume lists no title
+Keep the labels accurate. There is no umbrella heading over the work: on December 1,
+2026 an outside reviewer found that each entry's relationship label said more than the
+"Independent projects | 2024 - Present" line, which was removed. Each project is a
+level-3 heading under EXPERIENCE. The resume lists no job title, and no title
 at Reachspan. Its label says what the candidate confirmed on December 1, 2026:
 Reachspan was a startup the candidate co-owned. Claim no users, growth or revenue for
 its products. Amex Roofing's label reads "Client work for a roofing contractor"; no
