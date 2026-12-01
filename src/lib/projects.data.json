@@ -29,6 +29,7 @@
         "Connected inspection requests to Google Calendar through Vercel serverless routes, with server-side validation and a tested recovery path when a chosen time is taken."
       ],
       "id": "amex-roofing",
+      "label": "Client work for a roofing contractor",
       "relationship": "Client project"
     },
     "slug": "amex-roofing",
@@ -230,7 +231,7 @@
       "date": "2026",
       "bullets": [
         "Built a U.S. gas-price map (server-side SVG via d3-geo) with trip-cost and EV-versus-gas calculators; it drew about 10,000 visitors a month in September and October 2026, mostly from search engines.",
-        "Rolled back a release whose build hid 95 failed Blob reads behind fallbacks, then added a build gate that fails on any reported Blob read failure; verified it by replaying all 95."
+        "Rolled back a release after the build masked 95 failed data reads; added a check that stops the build on any reported read failure and verified it by replaying all 95 cases."
       ],
       "id": "gasolytics",
       "relationship": "Independent product"
@@ -783,6 +784,7 @@
     "className": "lg:col-span-1",
     "resume": {
       "id": "viralsignal",
+      "label": "Co-owned startup (Reachspan)",
       "order": 0,
       "relationship": "Reachspan product",
       "title": "ViralSignal - Threads Marketing App",
