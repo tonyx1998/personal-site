@@ -791,7 +791,7 @@
       "date": "2026",
       "stack": "TypeScript, React, Next.js, PostgreSQL, OAuth",
       "bullets": [
-        "Since September 2026, audited and reworked an existing Threads marketing app: search, AI-assisted relevance checks, reply and post drafting, and saved drafts.",
+        "Fixed a bug where a finished search showed a false error and hid its leads until a manual retry (about 11 s); leads now load right away with no extra charge. Shipped after preview and production checks.",
         "Hardened accounts and credits with OAuth account linking, PostgreSQL row-level security and idempotent credit grants, with automated tests for sign-in, credits and failure recovery."
       ]
     }
